@@ -1,0 +1,6 @@
+{
+  "name": "Barcode Studio – Code 128 Generator",
+  "description": "Professional Code 128 barcode sheet generator with vector A4 PDF export, live print preview, and serial range validation.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
