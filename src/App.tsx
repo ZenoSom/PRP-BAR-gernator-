@@ -29,6 +29,8 @@ import { SettingsView } from './components/SettingsView';
 import { PrintSheetsPortal } from './components/PrintSheetsPortal';
 import { PrintModal } from './components/PrintModal';
 import { LoginView, type AuthUser } from './components/LoginView';
+import { PWAInstallButton } from './components/PWAInstallButton';
+import { OfflineIndicator } from './components/OfflineIndicator';
 import { getDesignDefaultsPatch } from './components/DesignControls';
 import { triggerReliableSheetPrint } from './lib/printHelper';
 
@@ -273,7 +275,12 @@ export default function App() {
   }, [authToken]);
 
   if (!authToken || !authUser) {
-    return <LoginView onAuthenticated={handleAuthenticated} />;
+    return (
+      <>
+        <LoginView onAuthenticated={handleAuthenticated} />
+        <OfflineIndicator />
+      </>
+    );
   }
 
   return (
@@ -336,8 +343,9 @@ export default function App() {
               })}
             </nav>
 
-            {/* Zone 3: Primary Action & Admin Sign Out */}
+            {/* Zone 3: Install App, Primary Action & Admin Sign Out */}
             <div className="flex items-center gap-2 shrink-0">
+              <PWAInstallButton />
               <button
                 type="button"
                 onClick={handleDownloadPdf}
@@ -469,6 +477,9 @@ export default function App() {
         onRetryDirectPrint={handleRetryDirectPrint}
         onDownloaded={(filename) => showToast(`Downloaded ${filename}`)}
       />
+
+      {/* Offline Connectivity Banner */}
+      <OfflineIndicator />
 
       {/* Dedicated Print-Only A4 Pages */}
       <PrintSheetsPortal batch={activeBatch} config={config} />
